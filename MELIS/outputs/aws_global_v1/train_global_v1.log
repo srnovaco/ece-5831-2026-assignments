@@ -1,0 +1,109 @@
+/opt/pytorch/lib/python3.12/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+Preparing NVMe memmap cache at /opt/dlami/nvme/cache from /opt/dlami/nvme/processed_global ...
+  [CACHE] Building NVMe memmap for swir_cr_plus_ctx/train (18,599 patches, 8.53 GB) with 4 workers ...
+    [CACHE] swir_cr_plus_ctx/train: 4,096/18,599 (15.3s)
+    [CACHE] swir_cr_plus_ctx/train: 8,192/18,599 (29.6s)
+    [CACHE] swir_cr_plus_ctx/train: 12,288/18,599 (45.1s)
+    [CACHE] swir_cr_plus_ctx/train: 16,384/18,599 (60.6s)
+    [CACHE] swir_cr_plus_ctx/train: 18,599/18,599 (68.5s)
+  [CACHE] Finished swir_cr_plus_ctx/train in 70.0s
+  [CACHE] Building NVMe memmap for swir_cr_plus_ctx/val (4,297 patches, 1.97 GB) with 4 workers ...
+    [CACHE] swir_cr_plus_ctx/val: 4,096/4,297 (14.9s)
+    [CACHE] swir_cr_plus_ctx/val: 4,169/4,297 (15.1s)
+    [CACHE] swir_cr_plus_ctx/val: 4,297/4,297 (15.7s)
+  [CACHE] Finished swir_cr_plus_ctx/val in 20.0s
+  [CACHE] Building NVMe memmap for swir_cr_plus_ctx/test (4,591 patches, 2.11 GB) with 4 workers ...
+    [CACHE] swir_cr_plus_ctx/test: 4,096/4,591 (15.3s)
+    [CACHE] swir_cr_plus_ctx/test: 4,591/4,591 (16.9s)
+  [CACHE] Finished swir_cr_plus_ctx/test in 20.3s
+  [CACHE] Building NVMe memmap for beer_lambert_plus_ctx/train (18,599 patches, 8.53 GB) with 4 workers ...
+    [CACHE] beer_lambert_plus_ctx/train: 4,096/18,599 (25.6s)
+    [CACHE] beer_lambert_plus_ctx/train: 8,192/18,599 (51.0s)
+    [CACHE] beer_lambert_plus_ctx/train: 12,288/18,599 (76.7s)
+    [CACHE] beer_lambert_plus_ctx/train: 16,384/18,599 (102.7s)
+    [CACHE] beer_lambert_plus_ctx/train: 18,599/18,599 (117.4s)
+  [CACHE] Finished beer_lambert_plus_ctx/train in 117.8s
+  [CACHE] Building NVMe memmap for beer_lambert_plus_ctx/val (4,297 patches, 1.97 GB) with 4 workers ...
+    [CACHE] beer_lambert_plus_ctx/val: 4,096/4,297 (25.2s)
+    [CACHE] beer_lambert_plus_ctx/val: 4,169/4,297 (26.0s)
+    [CACHE] beer_lambert_plus_ctx/val: 4,297/4,297 (26.8s)
+  [CACHE] Finished beer_lambert_plus_ctx/val in 28.5s
+  [CACHE] Building NVMe memmap for beer_lambert_plus_ctx/test (4,591 patches, 2.11 GB) with 4 workers ...
+    [CACHE] beer_lambert_plus_ctx/test: 4,096/4,591 (25.6s)
+    [CACHE] beer_lambert_plus_ctx/test: 4,591/4,591 (28.4s)
+  [CACHE] Finished beer_lambert_plus_ctx/test in 29.5s
+Loaded: train=18,599, val=4,297, test=4,591
+
+=== Training multispectral_unet (531,153 params) on cuda (AMP bf16=True) for up to 55 epochs ===
+  Epoch  1/55 | loss=0.4634 | val_F1=0.0914 | val_IoU=0.0479 | val_PR-AUC=0.0961 | val_FPR_infra=2.55% | 43s *
+  Epoch  2/55 | loss=0.4616 | val_F1=0.1286 | val_IoU=0.0687 | val_PR-AUC=0.0987 | val_FPR_infra=6.12% | 80s *
+  Epoch  3/55 | loss=0.4607 | val_F1=0.1360 | val_IoU=0.0730 | val_PR-AUC=0.0996 | val_FPR_infra=6.44% | 117s *
+  Epoch  4/55 | loss=0.4600 | val_F1=0.1616 | val_IoU=0.0879 | val_PR-AUC=0.1047 | val_FPR_infra=9.99% | 154s *
+  Epoch  5/55 | loss=0.4598 | val_F1=0.1331 | val_IoU=0.0713 | val_PR-AUC=0.0998 | val_FPR_infra=5.83% | 191s
+  Epoch 10/55 | loss=0.4548 | val_F1=0.1058 | val_IoU=0.0558 | val_PR-AUC=0.0969 | val_FPR_infra=4.38% | 377s
+  Epoch 15/55 | loss=0.4508 | val_F1=0.1266 | val_IoU=0.0676 | val_PR-AUC=0.0933 | val_FPR_infra=11.23% | 564s
+  Epoch 20/55 | loss=0.4470 | val_F1=0.1301 | val_IoU=0.0696 | val_PR-AUC=0.0997 | val_FPR_infra=5.85% | 749s
+  Early stopping triggered at epoch 20 (best epoch: 4).
+  [TEST multispectral_unet] IoU=0.0885 | F1=0.1627 | PR-AUC=0.1051 | PxBalAcc=57.8% | FPR_infra=20.55% | PatchAcc=43.1% | PatchROC=0.5799 | PatchFAR_infra=67.6%
+
+=== Training hyperspectral_2d_unet (541,953 params) on cuda (AMP bf16=True) for up to 55 epochs ===
+  Epoch  1/55 | loss=0.4254 | val_F1=0.4088 | val_IoU=0.2569 | val_PR-AUC=0.3878 | val_FPR_infra=2.13% | 43s *
+  Epoch  2/55 | loss=0.3748 | val_F1=0.4406 | val_IoU=0.2825 | val_PR-AUC=0.4175 | val_FPR_infra=7.15% | 81s *
+  Epoch  3/55 | loss=0.3515 | val_F1=0.4405 | val_IoU=0.2825 | val_PR-AUC=0.4502 | val_FPR_infra=1.82% | 118s *
+  Epoch  4/55 | loss=0.3429 | val_F1=0.4816 | val_IoU=0.3171 | val_PR-AUC=0.4732 | val_FPR_infra=2.00% | 159s *
+  Epoch  5/55 | loss=0.3359 | val_F1=0.4914 | val_IoU=0.3257 | val_PR-AUC=0.4697 | val_FPR_infra=3.20% | 198s *
+  Epoch  6/55 | loss=0.3304 | val_F1=0.4795 | val_IoU=0.3154 | val_PR-AUC=0.4870 | val_FPR_infra=6.03% | 238s *
+  Epoch  7/55 | loss=0.3225 | val_F1=0.4959 | val_IoU=0.3297 | val_PR-AUC=0.4806 | val_FPR_infra=3.25% | 278s *
+  Epoch  8/55 | loss=0.3201 | val_F1=0.5035 | val_IoU=0.3364 | val_PR-AUC=0.4948 | val_FPR_infra=2.59% | 315s *
+  Epoch  9/55 | loss=0.3187 | val_F1=0.5076 | val_IoU=0.3401 | val_PR-AUC=0.4997 | val_FPR_infra=2.33% | 352s *
+  Epoch 10/55 | loss=0.3174 | val_F1=0.4826 | val_IoU=0.3181 | val_PR-AUC=0.4872 | val_FPR_infra=1.73% | 393s
+  Epoch 12/55 | loss=0.3112 | val_F1=0.5066 | val_IoU=0.3393 | val_PR-AUC=0.5046 | val_FPR_infra=4.78% | 468s *
+  Epoch 13/55 | loss=0.3051 | val_F1=0.5068 | val_IoU=0.3394 | val_PR-AUC=0.5116 | val_FPR_infra=1.99% | 504s *
+  Epoch 15/55 | loss=0.3021 | val_F1=0.5231 | val_IoU=0.3542 | val_PR-AUC=0.5157 | val_FPR_infra=2.78% | 582s *
+  Epoch 18/55 | loss=0.2978 | val_F1=0.5228 | val_IoU=0.3539 | val_PR-AUC=0.5167 | val_FPR_infra=3.35% | 702s *
+  Epoch 20/55 | loss=0.2947 | val_F1=0.5165 | val_IoU=0.3482 | val_PR-AUC=0.5169 | val_FPR_infra=4.69% | 782s
+  Epoch 22/55 | loss=0.2913 | val_F1=0.5325 | val_IoU=0.3629 | val_PR-AUC=0.5263 | val_FPR_infra=3.19% | 860s *
+  Epoch 25/55 | loss=0.2830 | val_F1=0.5141 | val_IoU=0.3460 | val_PR-AUC=0.5133 | val_FPR_infra=2.03% | 974s
+  Epoch 30/55 | loss=0.2781 | val_F1=0.5346 | val_IoU=0.3648 | val_PR-AUC=0.5305 | val_FPR_infra=3.57% | 1165s *
+  Epoch 31/55 | loss=0.2767 | val_F1=0.5359 | val_IoU=0.3660 | val_PR-AUC=0.5303 | val_FPR_infra=3.61% | 1202s *
+  Epoch 35/55 | loss=0.2684 | val_F1=0.5047 | val_IoU=0.3375 | val_PR-AUC=0.5025 | val_FPR_infra=2.97% | 1357s
+  Epoch 40/55 | loss=0.2642 | val_F1=0.5299 | val_IoU=0.3604 | val_PR-AUC=0.5284 | val_FPR_infra=2.68% | 1555s
+  Epoch 45/55 | loss=0.2574 | val_F1=0.5364 | val_IoU=0.3665 | val_PR-AUC=0.5306 | val_FPR_infra=3.34% | 1749s *
+  Epoch 50/55 | loss=0.2542 | val_F1=0.5341 | val_IoU=0.3643 | val_PR-AUC=0.5293 | val_FPR_infra=2.96% | 1940s
+  Epoch 55/55 | loss=0.2528 | val_F1=0.5336 | val_IoU=0.3639 | val_PR-AUC=0.5298 | val_FPR_infra=3.08% | 2130s
+  [TEST hyperspectral_2d_unet] IoU=0.3615 | F1=0.5310 | PR-AUC=0.5069 | PxBalAcc=76.9% | FPR_infra=3.09% | PatchAcc=88.8% | PatchROC=0.9149 | PatchFAR_infra=8.1%
+
+=== Training spectral_spatial_hybrid (543,578 params) on cuda (AMP bf16=True) for up to 55 epochs ===
+  Epoch  1/55 | loss=0.5841 | val_F1=0.4111 | val_IoU=0.2587 | val_PR-AUC=0.3584 | val_FPR_infra=7.01% | 74s *
+  Epoch  2/55 | loss=0.5261 | val_F1=0.4652 | val_IoU=0.3031 | val_PR-AUC=0.4469 | val_FPR_infra=3.95% | 142s *
+  Epoch  3/55 | loss=0.5074 | val_F1=0.4729 | val_IoU=0.3097 | val_PR-AUC=0.4548 | val_FPR_infra=4.36% | 212s *
+  Epoch  4/55 | loss=0.4997 | val_F1=0.4550 | val_IoU=0.2945 | val_PR-AUC=0.4861 | val_FPR_infra=1.52% | 281s *
+  Epoch  5/55 | loss=0.4962 | val_F1=0.4923 | val_IoU=0.3266 | val_PR-AUC=0.4709 | val_FPR_infra=3.20% | 351s *
+  Epoch  6/55 | loss=0.4862 | val_F1=0.5017 | val_IoU=0.3348 | val_PR-AUC=0.4953 | val_FPR_infra=3.68% | 422s *
+  Epoch  7/55 | loss=0.4838 | val_F1=0.5102 | val_IoU=0.3425 | val_PR-AUC=0.5037 | val_FPR_infra=4.75% | 491s *
+  Epoch 10/55 | loss=0.4758 | val_F1=0.5151 | val_IoU=0.3469 | val_PR-AUC=0.5140 | val_FPR_infra=3.14% | 702s *
+  Epoch 12/55 | loss=0.4697 | val_F1=0.5118 | val_IoU=0.3439 | val_PR-AUC=0.5167 | val_FPR_infra=2.48% | 840s *
+  Epoch 14/55 | loss=0.4624 | val_F1=0.5321 | val_IoU=0.3625 | val_PR-AUC=0.5282 | val_FPR_infra=3.53% | 978s *
+  Epoch 15/55 | loss=0.4596 | val_F1=0.4981 | val_IoU=0.3317 | val_PR-AUC=0.5139 | val_FPR_infra=1.79% | 1047s
+  Epoch 19/55 | loss=0.4543 | val_F1=0.5349 | val_IoU=0.3651 | val_PR-AUC=0.5289 | val_FPR_infra=3.86% | 1325s *
+  Epoch 20/55 | loss=0.4508 | val_F1=0.5293 | val_IoU=0.3599 | val_PR-AUC=0.5188 | val_FPR_infra=4.49% | 1394s
+  Epoch 23/55 | loss=0.4447 | val_F1=0.5354 | val_IoU=0.3655 | val_PR-AUC=0.5356 | val_FPR_infra=2.46% | 1605s *
+  Epoch 24/55 | loss=0.4434 | val_F1=0.5368 | val_IoU=0.3669 | val_PR-AUC=0.5384 | val_FPR_infra=3.29% | 1675s *
+  Epoch 25/55 | loss=0.4403 | val_F1=0.5385 | val_IoU=0.3684 | val_PR-AUC=0.5387 | val_FPR_infra=2.93% | 1746s *
+  Epoch 30/55 | loss=0.4355 | val_F1=0.5353 | val_IoU=0.3655 | val_PR-AUC=0.5406 | val_FPR_infra=3.67% | 2097s
+  Epoch 34/55 | loss=0.4288 | val_F1=0.5374 | val_IoU=0.3675 | val_PR-AUC=0.5404 | val_FPR_infra=2.48% | 2378s *
+  Epoch 35/55 | loss=0.4235 | val_F1=0.5275 | val_IoU=0.3583 | val_PR-AUC=0.5340 | val_FPR_infra=2.49% | 2449s
+  Epoch 36/55 | loss=0.4251 | val_F1=0.5448 | val_IoU=0.3744 | val_PR-AUC=0.5447 | val_FPR_infra=3.18% | 2520s *
+  Epoch 40/55 | loss=0.4200 | val_F1=0.5369 | val_IoU=0.3670 | val_PR-AUC=0.5390 | val_FPR_infra=2.73% | 2801s
+  Epoch 45/55 | loss=0.4162 | val_F1=0.5426 | val_IoU=0.3723 | val_PR-AUC=0.5360 | val_FPR_infra=3.60% | 3149s
+  Epoch 50/55 | loss=0.4098 | val_F1=0.5444 | val_IoU=0.3740 | val_PR-AUC=0.5346 | val_FPR_infra=3.64% | 3496s
+  Early stopping triggered at epoch 52 (best epoch: 36).
+  [TEST spectral_spatial_hybrid] IoU=0.3572 | F1=0.5264 | PR-AUC=0.5072 | PxBalAcc=77.0% | FPR_infra=3.02% | PatchAcc=88.0% | PatchROC=0.9164 | PatchFAR_infra=9.5%
+
+=== Final Held-Out Test Set Summary (aws_global_v1) ===
+                  model  params  test_pixel_iou  test_pixel_f1  test_pixel_pr_auc  test_pixel_bal_acc_pct  test_fpr_infra_pct  test_patch_acc_pct  test_patch_roc_auc  test_patch_far_infra_pct
+     multispectral_unet  531153          0.0885         0.1627             0.1051                   57.77               20.55               43.11              0.5799                      67.6
+  hyperspectral_2d_unet  541953          0.3615         0.5310             0.5069                   76.93                3.09               88.83              0.9149                       8.1
+spectral_spatial_hybrid  543578          0.3572         0.5264             0.5072                   77.00                3.02               87.95              0.9164                       9.5
+ALL_TRAINING_AND_SYNC_COMPLETE

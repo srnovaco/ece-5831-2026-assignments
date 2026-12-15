@@ -1,0 +1,41 @@
+# Environment & secrets (NEVER commit Earthdata tokens!)
+.env
+.env.local
+.netrc
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.ipynb_checkpoints/
+
+# Large geospatial & ML datasets (exceed GitHub 100 MB limit)
+data/raw/
+data/interim/*
+!data/interim/global_metadata/
+data/interim/global_metadata/*
+!data/interim/global_metadata/normalization_stats.json
+!data/interim/global_metadata/patches_metadata.parquet
+data/processed/*
+!data/processed/band_roles.json
+!data/processed/normalization_stats.json
+!data/processed/patches_metadata.csv
+MELIS_processed_dataset.zip
+conference-template-letter.docx
+docs/MELIS_Final_Presentation.pptx
+*.nc
+*.tif
+*.tiff
+*.npz
+*.npy
+*.h5
+*.hdf5
+*.zarr/
+*.parquet
+!data/interim/global_metadata/patches_metadata.parquet
+outputs/*
+!outputs/aws_global_v1/
+!outputs/aws_global_v1/*
+plots/
